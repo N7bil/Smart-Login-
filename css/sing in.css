@@ -1,0 +1,86 @@
+/* عام */
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+background: linear-gradient(120deg,var(--bg1) 0%, var(--bg2) 45% , #050509 100%);
+color:#e8eef6;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+
+/* خلفية متحركة خفيفة */
+.bg::before{
+content:"";
+position:fixed;inset:0;
+background: radial-gradient(600px 600px at 10% 20%, rgba(155,110,255,0.06), transparent 10%),
+radial-gradient(500px 500px at 90% 80%, rgba(110,255,247,0.04), transparent 12%);
+pointer-events:none;
+z-index:0;
+animation:floatBG 10s linear infinite;
+}
+@keyframes floatBG{
+0%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+100%{transform:translateY(0)}
+}
+
+
+/* البطاقة */
+.form-card{
+width:420px; max-width:92%; border-radius:14px; position:relative; z-index:1;
+background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 40px rgba(107,72,255,0.06) inset;
+backdrop-filter: blur(6px);
+border:1px solid rgba(255,255,255,0.04);
+padding:28px;
+}
+
+
+.title{
+font-weight:700; letter-spacing:0.6px; font-size:1.6rem;
+text-shadow: 0 2px 12px rgba(155,110,255,0.25);
+}
+.subtitle{color:rgba(232,238,246,0.7)}
+
+
+/* inputs */
+.input-floating{position:relative}
+.input-floating input{background:transparent; color: #eaf6ff; border:1px solid rgba(255,255,255,0.06); padding:16px 14px; border-radius:10px; width:100%;}
+.input-floating label{position:absolute; right:14px; top:10px; transform-origin:right top; transition:all .18s ease; color:rgba(232,238,246,0.6)}
+.input-floating input:focus + label,
+.input-floating input:not(:placeholder-shown) + label{
+transform: translateY(-12px) scale(.86);
+color:var(--accent1);
+}
+.input-floating input:focus{outline:none; border-color: rgba(110,255,247,0.6); box-shadow:0 6px 18px rgba(110,255,247,0.06)}
+
+
+/* زر */
+.btn-neon{
+background: linear-gradient(90deg, rgba(155,110,255,0.16), rgba(110,255,247,0.08));
+color: #eaf6ff; border:1px solid rgba(255,255,255,0.06); border-radius:10px;
+box-shadow: 0 8px 24px rgba(155,110,255,0.08), 0 0 18px rgba(110,255,247,0.04);
+transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-neon:hover{transform:translateY(-4px); box-shadow: 0 20px 40px rgba(155,110,255,0.12), 0 0 36px rgba(110,255,247,0.08)}
+
+
+/* أيقونات السوشيال */
+.socials .icons{display:flex; gap:8px; justify-content:center}
+.social{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:10px; text-decoration:none; color:var(--bg2); background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); box-shadow: 0 6px 16px rgba(0,0,0,0.6); transition:transform .18s ease}
+.social i{font-size:16px}
+.social:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.7)}
+
+
+/* نص متوهج */
+.form-card .title{color:#fff; text-shadow: 0 2px 10px rgba(155,110,255,0.3), 0 0 12px rgba(110,255,247,0.06)}
+
+
+/* تجاوب */
+@media (max-width:480px){
+.form-card{padding:20px}
+}

@@ -1,0 +1,12 @@
+body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: white;
+    }
+    h1{
+        font-weight: 900;
+        font-size: 70px;
+    }
